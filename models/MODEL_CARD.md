@@ -86,10 +86,10 @@ Five-fold cross-validation was performed using the training data, with Mean Abso
 **Cross-Validation Results:**
 
 | Model | Average MAE |
-|---|---:|
+
 | Ridge Regression | 0.159668 |
 | Linear Regression | 0.159669 |
-| Random Forest | 0.168505 |
+| Random Forest regressor | 0.168505 |
 | Dummy Regressor | 0.242497 |
 
 **Selected Model:** Ridge Regression
@@ -119,7 +119,41 @@ The selected Ridge Regression model was evaluated using the separate testing set
 
 The results indicate that the model learned useful relationships between lifestyle habits and GPA, although its predictions are not perfectly accurate.
 
+### Fresh-Data Evaluation
 
+After evaluating the model on the original test set, an additional evaluation was conducted using newly collected survey responses.
+
+A total of 31 responses were collected through Google Forms. One response was excluded because the reported daily hours across the five lifestyle categories added up to 27 hours, exceeding the 24 hours available in a day. Therefore, 30 responses were used for fresh-data evaluation.
+
+The respondents' self-reported cumulative CGPA was used as the actual target value, following the instructor's direction to treat CGPA as GPA for this evaluation.
+
+The trained Ridge Regression pipeline was evaluated without retraining or changing its parameters.
+
+**Fresh-data evaluation results:**
+
+| Metric | Result |
+|---|---:|
+| Number of evaluated responses | 30 |
+| MAE | 0.7755 |
+| RMSE | 0.8796 |
+| R² Score | -2.5355 |
+| Average signed prediction error | -0.7464 |
+
+**Prediction bias analysis:**
+
+- Underpredictions: 28
+- Overpredictions: 2
+- Exact predictions: 0
+
+The negative average signed prediction error indicates that the model generally predicted lower GPA values than the actual reported CGPA values.
+
+The fresh-data performance was substantially weaker than the performance on the original test set. The fresh-data MAE was 0.7755, compared with 0.1639 on the original test set.
+
+One possible contributing factor is the difference in input distributions. In the original dataset, study hours ranged from 5 to 10 hours per day, whereas the fresh survey responses included values from 0 to 6 hours. Additionally, the original dataset's five lifestyle variables accounted for approximately 24 hours per day, while the fresh survey responses did not follow the same pattern.
+
+Another limitation is that the original dataset uses GPA as its target, whereas the fresh survey collected self-reported cumulative CGPA. CGPA was treated as GPA for this evaluation according to the instructor's direction.
+
+These differences may have contributed to the weaker fresh-data performance, but the evaluation does not establish a single definitive cause. The results indicate that the model's generalization to the fresh survey sample is limited.
 
 ## 6. Model Limitations
 
@@ -127,10 +161,20 @@ The results indicate that the model learned useful relationships between lifesty
 - The model identifies statistical relationships, not cause-and-effect relationships.
 - The five lifestyle features always add up to approximately 24 hours per day in the original dataset. Therefore, changes in one activity are related to changes in other activities.
 - The model may be less accurate when predicting students with unusually high or low GPA values.
-- The dataset's GPA definition may differ from cumulative CGPA collected through the Google Form. Their comparability must be assessed before reporting fresh-data evaluation results.
+- The original dataset uses GPA as its target variable, whereas the fresh survey collected self-reported cumulative CGPA. For the fresh-data evaluation, CGPA was treated as GPA according to the instructor's direction. This difference in target measurement remains a limitation when comparing the two evaluation results.
 - The model should be used for educational exploration, not as a guarantee of academic performance.
 
+### Limitations Identified During Fresh-Data Evaluation
 
+The model showed substantially weaker performance on the fresh survey data than on the original test set. The fresh-data MAE was 0.7755, compared with 0.1639 on the original test set.
+
+The model also showed a tendency to underpredict the respondents' reported CGPA. Out of 30 evaluated responses, 28 were underpredictions and 2 were overpredictions.
+
+The fresh survey data differed from the original training data in its feature distributions. In particular, many respondents reported study hours below the minimum value represented in the original training dataset.
+
+The original dataset's five lifestyle-hour variables also accounted for approximately 24 hours per day, whereas the fresh survey responses did not follow the same pattern.
+
+These differences may limit the model's ability to generalize to students whose lifestyle patterns differ from those represented in the training dataset. The fresh-data evaluation was based on only 30 responses, so its results should be interpreted with this sample-size limitation in mind.
 
 ## 7. Intended Use and Ethical Considerations
 
@@ -145,3 +189,5 @@ The Student Habit Profiler is designed for educational purposes. It demonstrates
 
 **Ethical Considerations:**
 Predictions should be treated as estimates, not facts. Students should not be judged or disadvantaged based on the model's output. Personal data collected through the Google Form should be handled responsibly and kept confidential.
+
+

@@ -17,3 +17,12 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+
+# Local Django database
+db.sqlite3
+
+# Private survey responses
+data/raw/google_form_responses.csv
+
+# Python-generated files
+*.pyc
