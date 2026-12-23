@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Student Habit Profiler</title>
+</head>
+<body>
+
+    <h1>Student Habit Profiler</h1>
+
+    <h2>Admin Dashboard</h2>
+
+    <p>Welcome, {{ request.user.username }}!</p>
+
+    <p>You are logged in as an Admin.</p>
+
+    <h3>Admin Functions</h3>
+
+    <ul>
+        <li>Manage dataset records</li>
+        <li>View registered users</li>
+        <li>Manage prediction records</li>
+        <li>View project analytics</li>
+    </ul>
+
+    <p>
+        <a href="{% url 'predictor:predict' %}">
+            Go to Prediction Page
+        </a>
+    </p>
+
+    <form method="POST" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>

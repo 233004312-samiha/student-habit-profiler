@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Habit Profiler | Analysis Dashboard</title>
+</head>
+
+<body>
+
+    <h1>Student Habit Profiler</h1>
+
+    <h2>Interactive Analysis Dashboard</h2>
+
+    <p>
+        Total dataset records displayed: {{ total_records }}
+    </p>
+
+    <h3>Filter by Stress Level</h3>
+
+    <form method="GET">
+
+        <label for="stress">Select Stress Level:</label>
+
+        <select name="stress" id="stress">
+
+            {% for option in stress_options %}
+
+                <option value="{{ option }}"
+                    {% if selected_stress == option %}selected{% endif %}>
+                    {{ option }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Apply Filter</button>
+
+    </form>
+
+    <hr>
+
+    <h3>Chart 1: Study Hours vs GPA</h3>
+
+    {{ chart1_html|safe }}
+
+    <hr>
+
+    <h3>Chart 2: GPA Distribution by Stress Level</h3>
+
+    {{ chart2_html|safe }}
+
+    <hr>
+
+    <p>
+        <a href="{% url 'predictor:predict' %}">
+            Return to Prediction Page
+        </a>
+    </p>
+
+</body>
+</html>

@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction History | Student Habit Profiler</title>
+</head>
+<body>
+
+    <h1>Student Habit Profiler</h1>
+    <h2>Your Prediction History</h2>
+
+    <h3>Search and Filter Predictions</h3>
+
+    <form method="GET">
+
+        <label for="search">Search Model Version:</label>
+        <input
+            type="text"
+            name="search"
+            id="search"
+            value="{{ search_query }}"
+            placeholder="e.g. Ridge Regression"
+        >
+
+        <br><br>
+
+        <label for="min_gpa">Minimum Predicted GPA:</label>
+        <input
+            type="number"
+            name="min_gpa"
+            id="min_gpa"
+            step="0.01"
+            min="0"
+            max="4"
+            value="{{ min_gpa }}"
+        >
+
+        <br><br>
+
+        <label for="max_gpa">Maximum Predicted GPA:</label>
+        <input
+            type="number"
+            name="max_gpa"
+            id="max_gpa"
+            step="0.01"
+            min="0"
+            max="4"
+            value="{{ max_gpa }}"
+        >
+
+        <br><br>
+
+        <label for="date">Select Prediction Date:</label>
+        <input
+            type="date"
+            name="date"
+            id="date"
+            value="{{ selected_date }}"
+        >
+
+        <br><br>
+
+        <button type="submit">Apply Filters</button>
+
+        <a href="{% url 'predictor:history' %}">
+            Clear Filters
+        </a>
+
+    </form>
+
+    <hr>
+
+    {% if predictions %}
+
+        <p>Number of matching predictions: {{ predictions|length }}</p>
+
+        {% for prediction in predictions %}
+
+            <hr>
+
+            <h3>Predicted GPA: {{ prediction.predicted_gpa|floatformat:2 }}</h3>
+
+            <p>Date: {{ prediction.created_at }}</p>
+
+            <h4>Your Daily Habits</h4>
+
+            <p>Study Hours: {{ prediction.study_hours }}</p>
+            <p>Sleep Hours: {{ prediction.sleep_hours }}</p>
+            <p>Physical Activity Hours: {{ prediction.physical_activity_hours }}</p>
+            <p>Social Hours: {{ prediction.social_hours }}</p>
+            <p>Extracurricular Hours: {{ prediction.extracurricular_hours }}</p>
+
+            <p>Model Version: {{ prediction.model_version }}</p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No predictions match your search or filters.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{% url 'predictor:predict' %}">
+        Make a New Prediction
+    </a>
+
+</body>
+</html>

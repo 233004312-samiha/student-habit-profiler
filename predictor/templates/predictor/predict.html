@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Your GPA | Student Habit Profiler</title>
+</head>
+
+<body>
+
+    <h1>Student Habit Profiler</h1>
+
+<p>
+    Logged in as: {{ request.user.username }}
+</p>
+
+<a href="{% url 'predictor:history' %}">Prediction History</a>
+
+|
+
+<form method="POST" action="{% url 'accounts:logout' %}">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+    <h2>Predict Your GPA</h2>
+
+    <p>Enter your average daily activity hours below.</p>
+
+    <p>Total daily hours must not exceed 24.</p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Predict My GPA</button>
+
+    </form>
+
+</body>
+</html>

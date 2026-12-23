@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your GPA Prediction | Student Habit Profiler</title>
+</head>
+
+<body>
+
+    <h1>Student Habit Profiler</h1>
+
+    <h2>Your Predicted GPA</h2>
+
+    <h1>{{ prediction.predicted_gpa|floatformat:2 }}</h1>
+
+    <p>
+        This is an estimated GPA based on the daily habits
+        you entered and the trained Ridge Regression model.
+    </p>
+
+    <p>
+        Model Version: {{ prediction.model_version }}
+    </p>
+
+    {% if warnings %}
+    <h3>Input Range Warning</h3>
+
+    <p>
+        Some of your inputs are outside the ranges used
+        to train this model. Your prediction may be less reliable.
+    </p>
+
+    <ul>
+        {% for warning in warnings %}
+            <li>{{ warning }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+    <a href="{% url 'predictor:predict' %}">
+        Make Another Prediction
+    </a>
+
+</body>
+</html>

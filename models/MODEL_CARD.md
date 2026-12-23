@@ -1,3 +1,4 @@
+
 # Model Card: Student Habit Profiler
 
 ## 1. Model Overview
@@ -9,6 +10,7 @@
 **Selected Algorithm:** Ridge Regression
 
 **Purpose:**
+
 The model predicts a student's GPA based on five daily lifestyle habits:
 
 - Study hours
@@ -18,14 +20,14 @@ The model predicts a student's GPA based on five daily lifestyle habits:
 - Extracurricular hours
 
 **Output:**
-A numerical GPA prediction on the dataset's 0–4 scale. 
+
+A numerical GPA prediction on the dataset's 0–4 scale.
+
 **Saved Model File:** `ridge_gpa_pipeline.joblib`
 
 **Model Format:** Joblib
 
 **Preprocessing:** StandardScaler included in the saved pipeline.
-
-
 
 ## 2. Dataset Information
 
@@ -42,6 +44,7 @@ A numerical GPA prediction on the dataset's 0–4 scale.
 **Target Variable:** `GPA`
 
 **Input Features:**
+
 - `Study_Hours_Per_Day`
 - `Sleep_Hours_Per_Day`
 - `Physical_Activity_Hours_Per_Day`
@@ -49,10 +52,8 @@ A numerical GPA prediction on the dataset's 0–4 scale.
 - `Extracurricular_Hours_Per_Day`
 
 **Data Quality:**
-The dataset contains no missing values, no duplicate complete records, and no duplicate student IDs.All 2,000 records were confirmed to have daily activity totals approximately equal to 24 hours. A small floating-point precision difference was observed in some calculated totals, but no records were removed because of it.
 
-
-
+The dataset contains no missing values, no duplicate complete records, and no duplicate student IDs. All 2,000 records were confirmed to have daily activity totals approximately equal to 24 hours. A small floating-point precision difference was observed in some calculated totals, but no records were removed because of it.
 
 ## 3. Data Preparation
 
@@ -70,8 +71,6 @@ The dataset was prepared before model training using the following steps:
 
 **Random State:** 42
 
-
-
 ## 4. Model Selection
 
 Four regression models were compared:
@@ -86,17 +85,15 @@ Five-fold cross-validation was performed using the training data, with Mean Abso
 **Cross-Validation Results:**
 
 | Model | Average MAE |
-
+|---|---:|
 | Ridge Regression | 0.159668 |
 | Linear Regression | 0.159669 |
-| Random Forest regressor | 0.168505 |
+| Random Forest Regressor | 0.168505 |
 | Dummy Regressor | 0.242497 |
 
 **Selected Model:** Ridge Regression
 
 Ridge Regression was selected because it achieved the lowest average MAE among the compared models. However, its result was almost identical to Linear Regression.
-
-
 
 ## 5. Model Performance
 
@@ -145,7 +142,7 @@ The trained Ridge Regression pipeline was evaluated without retraining or changi
 - Overpredictions: 2
 - Exact predictions: 0
 
-The negative average signed prediction error indicates that the model generally predicted lower GPA values than the actual reported CGPA values.
+The average signed prediction error was calculated as predicted GPA minus actual reported CGPA. The negative average signed prediction error indicates that the model generally predicted lower GPA values than the actual reported CGPA values.
 
 The fresh-data performance was substantially weaker than the performance on the original test set. The fresh-data MAE was 0.7755, compared with 0.1639 on the original test set.
 
@@ -174,20 +171,23 @@ The fresh survey data differed from the original training data in its feature di
 
 The original dataset's five lifestyle-hour variables also accounted for approximately 24 hours per day, whereas the fresh survey responses did not follow the same pattern.
 
+The 30 fresh responses came from a small voluntary survey sample and may not represent the wider student population. Therefore, the fresh-data results should not be generalized to all university students.
+
 These differences may limit the model's ability to generalize to students whose lifestyle patterns differ from those represented in the training dataset. The fresh-data evaluation was based on only 30 responses, so its results should be interpreted with this sample-size limitation in mind.
 
 ## 7. Intended Use and Ethical Considerations
 
 **Intended Use:**
+
 The Student Habit Profiler is designed for educational purposes. It demonstrates how machine learning can explore relationships between students' daily lifestyle habits and GPA.
 
 **Not Intended For:**
+
 - Making admission or scholarship decisions.
 - Judging a student's intelligence or academic ability.
 - Guaranteeing future academic performance.
 - Making high-stakes decisions about students.
 
 **Ethical Considerations:**
+
 Predictions should be treated as estimates, not facts. Students should not be judged or disadvantaged based on the model's output. Personal data collected through the Google Form should be handled responsibly and kept confidential.
-
-
